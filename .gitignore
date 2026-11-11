@@ -134,3 +134,13 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+secrets.h
+**/secrets.h
+
+flows_cred.json
+*_cred.json
+
+build/
+*.bin
+*.elf
