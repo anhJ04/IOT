@@ -21,7 +21,7 @@
                     "v": 4,
                     "tabs": [],
                     "primary": {
-                        "width": 300,
+                        "width": 312,
                         "top": {
                             "tabs": [
                                 "info",
@@ -30,9 +30,9 @@
                                 "context",
                                 "dashboard-2.0"
                             ],
-                            "height": 302.65633399999996,
+                            "height": 305.989334,
                             "hidden": false,
-                            "active": "config"
+                            "active": "help"
                         },
                         "bottom": {
                             "tabs": [
@@ -48,7 +48,7 @@
                             "tabs": [
                                 "explorer"
                             ],
-                            "height": 302.666334,
+                            "height": 305.989334,
                             "hidden": false,
                             "active": "explorer"
                         },

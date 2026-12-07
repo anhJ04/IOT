@@ -21,7 +21,7 @@
                     "v": 4,
                     "tabs": [],
                     "primary": {
-                        "width": 0,
+                        "width": 312,
                         "top": {
                             "tabs": [
                                 "info",
@@ -30,15 +30,15 @@
                                 "context",
                                 "dashboard-2.0"
                             ],
-                            "height": 302.65633399999996,
-                            "hidden": true,
-                            "active": "dashboard-2.0"
+                            "height": 304.65625,
+                            "hidden": false,
+                            "active": "config"
                         },
                         "bottom": {
                             "tabs": [
                                 "debug"
                             ],
-                            "hidden": true,
+                            "hidden": false,
                             "active": "debug"
                         }
                     },
@@ -48,7 +48,7 @@
                             "tabs": [
                                 "explorer"
                             ],
-                            "height": 302.666334,
+                            "height": 304.65625,
                             "hidden": false,
                             "active": "explorer"
                         },
@@ -63,6 +63,6 @@
                 }
             }
         },
-        "menu-menu-item-right-sidebar": false
+        "menu-menu-item-right-sidebar": true
     }
 }
