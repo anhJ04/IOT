@@ -84,6 +84,7 @@ void handleLdr() {
     Serial.println("Moi truong SANG");
     if (autoMode) setLed(false);
   }
+  Serial.printf("LDR: %d%%\n", pct);
 }
 
 // ---------------- Nút nhấn ----------------
@@ -95,9 +96,13 @@ void handleButton() {
   }
   if (millis() - btnLastChange > DEBOUNCE_MS && reading != btnStable) {
     btnStable = reading;
-    if (btnStable == LOW) {              // vừa nhấn xuống
+    if (btnStable == LOW) {   
+      buzzerWrite(true);   // vừa nhấn xuống
+      digitalWrite(PIN_BUZZER, HIGH);
       setLed(!ledOn);
       if (mqtt.connected()) mqtt.publish(TOPIC_BUTTON, ledOn ? "ON" : "OFF");
+      delay(50);
+      buzzerWrite(false);
     }
   }
 }
@@ -122,15 +127,41 @@ void onMessage(char* topic, byte* payload, unsigned int len) {
 void connectWifi() {
   Serial.printf("Ket noi WiFi %s", WIFI_SSID);
   WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  delay(1000);
+
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  unsigned long t0 = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
-    delay(500);
-    Serial.print(".");
+
+  unsigned long startTime = millis();
+
+  while (WiFi.status() != WL_CONNECTED &&
+         millis() - startTime < 20000) {
+
+    delay(1000);
+
+    Serial.printf(
+      "Connecting... %lu s | Status: %d\n",
+      (millis() - startTime) / 1000,
+      WiFi.status()
+    );
   }
-  Serial.println(WiFi.status() == WL_CONNECTED ? "\nWiFi OK" : "\nWiFi that bai");
-  if (WiFi.status() == WL_CONNECTED) Serial.println(WiFi.localIP());
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("WIFI CONNECTED!");
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.localIP());
+    Serial.println("==================================");
+    return true;
+  }
+
+  Serial.println("WIFI CONNECTION FAILED!");
+  Serial.printf("Final status: %d\n", WiFi.status());
+  Serial.println("==================================");
+
+  return false;
 }
+
+
 
 void ensureMqtt() {
   if (mqtt.connected()) return;
@@ -187,6 +218,19 @@ void setup() {
   connectWifi();
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setCallback(onMessage);
+
+  Serial.println("BUZZER TEST ON");
+  digitalWrite(PIN_BUZZER, HIGH);
+  delay(2000);
+
+  Serial.println("BUZZER TEST OFF");
+  digitalWrite(PIN_BUZZER, LOW);
+
+  if (wifiConnected) {
+    Serial.println("WiFi ready. MQTT will connect in loop.");
+  } else {
+    Serial.println("WiFi unavailable. Will retry later.");
+  }
 }
 
 void loop() {
