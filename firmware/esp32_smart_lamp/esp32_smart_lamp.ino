@@ -85,6 +85,7 @@ void handleLdr() {
     Serial.println("Moi truong SANG");
     if (autoMode) setLed(false);
   }
+  Serial.printf("LDR: %d%%\n", pct);
 }
 
 // ---------------- Nút nhấn ----------------
@@ -96,9 +97,13 @@ void handleButton() {
   }
   if (millis() - btnLastChange > DEBOUNCE_MS && reading != btnStable) {
     btnStable = reading;
-    if (btnStable == LOW) {              // vừa nhấn xuống
+    if (btnStable == LOW) {   
+      buzzerWrite(true);   // vừa nhấn xuống
+      digitalWrite(PIN_BUZZER, HIGH);
       setLed(!ledOn);
       if (mqtt.connected()) mqtt.publish(TOPIC_BUTTON, ledOn ? "ON" : "OFF");
+      delay(50);
+      buzzerWrite(false);
     }
   }
 }
@@ -119,7 +124,6 @@ void onMessage(char* topic, byte* payload, unsigned int len) {
     startRing();
   }
 }
-
 
 
 bool connectWifi() {
