@@ -30,9 +30,9 @@
                                 "context",
                                 "dashboard-2.0"
                             ],
-                            "height": 305.989334,
-                            "hidden": true,
-                            "active": "help"
+                            "height": 307.302334,
+                            "hidden": false,
+                            "active": "config"
                         },
                         "bottom": {
                             "tabs": [
@@ -63,6 +63,13 @@
                 }
             }
         },
-        "menu-menu-item-right-sidebar": true
+        "menu-menu-item-right-sidebar": true,
+        "debug": {
+            "filter": "filterSelected",
+            "filteredNodes": [
+                "77f291e5ba786ddb"
+            ],
+            "clearType": "all"
+        }
     }
 }

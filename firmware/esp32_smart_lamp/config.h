@@ -23,9 +23,8 @@
 // Node-RED -> ESP32 (subscribe)
 #define TOPIC_LED_SET    "smartlamp/led/set"     // "ON"/"OFF"/"TOGGLE"                             (chức năng 2)
 #define TOPIC_BUZZER_SET "smartlamp/buzzer/set"  // bất kỳ payload nào (vd "RING") -> kêu           (chức năng 4)
-
 // ===================== THAM SỐ =====================
-#define LDR_DARK_PERCENT   25   // dưới mức này coi là "tối"
+#define LDR_DARK_PERCENT   30   // dưới mức này coi là "tối"
 #define LDR_BRIGHT_PERCENT 40   // trên mức này coi là "sáng" (lớn hơn DARK để tránh nhấp nháy)
 #define LDR_PUBLISH_MS     2000 // chu kỳ gửi giá trị ánh sáng
 #define DEBOUNCE_MS        50   // chống dội nút

@@ -5,8 +5,10 @@ module.exports = {
 
   functionGlobalContext: {
     bcrypt: require("bcryptjs"),
+    firebaseApp: require("firebase-admin/app"),
+    firebaseMessaging: require("firebase-admin/messaging"),
+    firebaseServiceAccount: require("./credentials/firebase-service-account.json"),
   },
-
   userDir: __dirname,
   exportGlobalContextKeys: false,
   httpStatic: path.join(__dirname, "../img"),

@@ -23,7 +23,7 @@ unsigned long btnLastChange = 0;
 // buzzer
 bool buzzerActive = false;
 unsigned long buzzerUntil = 0;
-
+#define BUZZER_RING_MS 1000
 unsigned long lastLdrPublish = 0;
 unsigned long lastMqttTry = 0;
 
@@ -44,6 +44,7 @@ void startRing() {
   buzzerActive = true;
   buzzerUntil = millis() + BUZZER_RING_MS;
   buzzerWrite(true);
+  Serial.println("BUZZER -> ON");
 }
 
 // ---------------- LED ----------------
@@ -78,13 +79,23 @@ void handleLdr() {
   if (!isDark && pct < LDR_DARK_PERCENT) {
     isDark = true;
     Serial.println("Moi truong TOI");
-    if (mqtt.connected()) mqtt.publish(TOPIC_EVENT, "dark");
+
+    if (mqtt.connected()) {
+        mqtt.publish(TOPIC_EVENT, "dark_detected");
+    }
+
     if (autoMode) setLed(true);
-  } else if (isDark && pct > LDR_BRIGHT_PERCENT) {
+
+} else if (isDark && pct > LDR_BRIGHT_PERCENT) {
     isDark = false;
     Serial.println("Moi truong SANG");
+
+    if (mqtt.connected()) {
+        mqtt.publish(TOPIC_EVENT, "bright_detected");
+    }
+
     if (autoMode) setLed(false);
-  }
+}
   Serial.printf("LDR: %d%%\n", pct);
 }
 
@@ -229,9 +240,9 @@ void setup() {
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setCallback(onMessage);
 
-  Serial.println("BUZZER TEST ON");
-  digitalWrite(PIN_BUZZER, HIGH);
-  delay(2000);
+  // Serial.println("BUZZER TEST ON");
+  // digitalWrite(PIN_BUZZER, HIGH);
+  // delay(2000);
 
   Serial.println("BUZZER TEST OFF");
   digitalWrite(PIN_BUZZER, LOW);

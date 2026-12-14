@@ -2,19 +2,6 @@ Analyze
 Verify
 Upload(Ctrl Alt U)
 
-Chạy mqtt
-Start-Process powershell -Verb RunAs
-Start-Process powershell -Verb RunAs -ArgumentList '-NoExit','-Command','net stop mosquitto; cd D:\HCMUS\Physics\IOT\IOT\mqtt; & "C:\Program Files\mosquitto\mosquitto.exe" -c mosquitto.conf -v'
-
-Chạy mqtt
-& "C:\Program Files\mosquitto\mosquitto.exe" -c "D:\HCMUS\Physics\IOT\IOT\mqtt\mosquitto.conf" -v
-netstat -ano | findstr :1883
-
-Thử đèn
-PS D:\HCMUS\Physics\IOT\IOT> & "C:\Program Files\mosquitto\mosquitto_pub.exe" -h localhost -t smartlamp/led/set -m ON
-PS D:\HCMUS\Physics\IOT\IOT> & "C:\Program Files\mosquitto\mosquitto_pub.exe" -h localhost -t smartlamp/led/set -m OFF
-PS D:\HCMUS\Physics\IOT\IOT> & "C:\Program Files\mosquitto\mosquitto_sub.exe" -h localhost -t "smartlamp/#" -v
-
 Thứ tự
 Chạy mosquitto
 & "C:\Program Files\mosquitto\mosquitto.exe" -c "D:\HCMUS\Physics\IOT\IOT\mqtt\mosquitto.conf" -v
@@ -23,6 +10,13 @@ netstat -ano | findstr :1883
 Chạy Nodered
 cd nodered
 node-red -u .
+
+& "C:\Users\ADMIN\AppData\Local\Microsoft\WinGet\Packages\FiloSottile.mkcert_Microsoft.Winget.Source_8wekyb3d8bbwe\mkcert.exe" -cert-file smartlamp-cert.pem -key-file smartlamp-key.pem 172.20.10.9 localhost 127.0.0.1
+
+Bật để giữ cho đt nhận được tb
+cd D:\HCMUS\Physics\IOT\IOT\nodered
+node https-proxy.js
+
 
 Truy vấn
 sqlite3 .\iot.db

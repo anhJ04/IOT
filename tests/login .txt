@@ -1,0 +1,105 @@
+const bcrypt = global.get('bcrypt');
+const user = msg.payload && msg.payload[0];
+
+const username = String(msg.reqBody.username || "").trim();
+
+if (!bcrypt || typeof bcrypt.compareSync !== "function") {
+    node.error("bcrypt is not available");
+    return [null, null];
+}
+
+// if (user && bcrypt.compareSync(
+//     msg.reqBody.password,
+//     user.password_hash
+//)) 
+if (user && bcrypt.compareSync(
+    msg.reqBody.password,
+    user.password_hash
+)) {
+    global.set("currentUser", username);
+
+    // Tạo session token tạm thời
+    const sessionToken =
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2) +
+        Math.random().toString(36).slice(2);
+
+    let sessions = global.get("sessions") || {};
+    sessions[sessionToken] = username;
+    global.set("sessions", sessions);
+
+    const responseMsg = RED.util.cloneMessage(msg);
+
+    responseMsg.statusCode = 200;
+    responseMsg.payload = {
+        success: true,
+        token: sessionToken
+    };
+
+    const firebaseMsg = RED.util.cloneMessage(msg);
+
+    firebaseMsg.method = "PUT";
+    firebaseMsg.url =
+        "https://smart-lamp-9580a-default-rtdb.asia-southeast1.firebasedatabase.app/users/"
+        + encodeURIComponent(username)
+        + "/profile.json";
+
+    firebaseMsg.headers = {
+        "Content-Type": "application/json"
+    };
+
+    firebaseMsg.payload = {
+        username: username,
+        lastLogin: Date.now()
+    };
+
+    return [responseMsg, firebaseMsg];
+
+} else {
+    msg.statusCode = 401;
+    msg.payload = {
+        success: false,
+        message: "Invalid username or password"
+    };
+
+    return [msg, null];
+}{
+    global.set("currentUser", username);
+
+    // Output 1: Phản hồi đăng nhập
+    const responseMsg = RED.util.cloneMessage(msg);
+
+    responseMsg.statusCode = 200;
+    responseMsg.payload = {
+        success: true
+    };
+
+    // Output 2: Ghi thông tin user lên Firebase
+    const firebaseMsg = RED.util.cloneMessage(msg);
+
+    firebaseMsg.method = "PUT";
+    firebaseMsg.url =
+        "https://smart-lamp-9580a-default-rtdb.asia-southeast1.firebasedatabase.app/users/"
+        + encodeURIComponent(username)
+        + "/profile.json";
+
+    firebaseMsg.headers = {
+        "Content-Type": "application/json"
+    };
+
+    firebaseMsg.payload = {
+        username: username,
+        lastLogin: Date.now()
+    };
+
+    return [responseMsg, firebaseMsg];
+
+} else {
+    msg.statusCode = 401;
+    msg.payload = {
+        success: false,
+        message: "Invalid username or password"
+    };
+
+    return [msg, null];
+}
