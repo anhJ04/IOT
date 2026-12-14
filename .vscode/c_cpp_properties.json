@@ -1,0 +1,42 @@
+
+{
+    "configurations": [
+        {
+            "name": "ESP32",
+
+            "compilerPath": "C:/Users/qttua/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2601/bin/xtensa-esp32-elf-g++.exe",
+
+            "compilerArgs": [
+                "-mlongcalls",
+                "-fno-rtti",
+                "-fno-exceptions"
+            ],
+
+            "includePath": [
+                "${workspaceFolder}/**",
+
+                "C:/Users/qttua/AppData/Local/Arduino15/packages/esp32/hardware/esp32/3.3.12/**",
+
+                "C:/Users/qttua/AppData/Local/Arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/**",
+
+                "C:/Users/qttua/AppData/Local/Arduino15/packages/esp32/tools/esp32-libs/3.3.12/include/soc/esp32/include",
+
+                "C:/Users/qttua/AppData/Local/Arduino15/packages/esp32/tools/esp32-libs/3.3.12/qio_qspi/include",
+
+                "C:/Users/qttua/OneDrive/Documents/Arduino/libraries/PubSubClient/src"
+            ],
+
+            "defines": [
+                "ESP32",
+                "ARDUINO_ARCH_ESP32",
+                "ARDUINO=10819",
+                "CONFIG_IDF_TARGET_ESP32"
+            ],
+
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}

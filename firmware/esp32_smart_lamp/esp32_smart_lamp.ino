@@ -1,5 +1,4 @@
 /*
-  Smart Lamp - ESP32 firmware
   Chức năng: 1 nút nhấn | 2 LED | 3 LDR | 4 Buzzer | 5 sự kiện/trạng thái (cho FCM)
   Thư viện cần cài: "PubSubClient" (Nick O'Leary)
 */
@@ -120,48 +119,18 @@ void onMessage(char* topic, byte* payload, unsigned int len) {
   }
 }
 
-
-bool connectWifi() {
-  Serial.println("\n========== WIFI CONNECT ==========");
-  Serial.printf("SSID: %s\n", WIFI_SSID);
-
+void connectWifi() {
+  Serial.printf("Ket noi WiFi %s", WIFI_SSID);
   WiFi.mode(WIFI_STA);
-  WiFi.disconnect();
-  delay(500);
-
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-
-  unsigned long startTime = millis();
-
-  while (WiFi.status() != WL_CONNECTED &&
-         millis() - startTime < 20000) {
-
-    Serial.printf(
-      "Connecting... %lu s | Status: %d\n",
-      (millis() - startTime) / 1000,
-      WiFi.status()
-    );
-
-    delay(1000);
+  unsigned long t0 = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
+    delay(500);
+    Serial.print(".");
   }
-
-  if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nWIFI CONNECTED!");
-    Serial.print("IP Address: ");
-    Serial.println(WiFi.localIP());
-    Serial.print("Signal strength: ");
-    Serial.println(WiFi.RSSI());
-    Serial.println("==================================");
-    return true;
-  }
-
-  Serial.println("\nWIFI CONNECTION FAILED!");
-  Serial.printf("Final status: %d\n", WiFi.status());
-  Serial.println("==================================");
-
-  return false;
+  Serial.println(WiFi.status() == WL_CONNECTED ? "\nWiFi OK" : "\nWiFi that bai");
+  if (WiFi.status() == WL_CONNECTED) Serial.println(WiFi.localIP());
 }
-
 
 void ensureMqtt() {
   if (mqtt.connected()) return;
@@ -196,15 +165,11 @@ void ensureMqtt() {
 // ---------------- setup / loop ----------------
 void setup() {
   Serial.begin(115200);
-  delay(1000);
-  Serial.println("=== NEW FIRMWARE STARTED ===");
 
   pinMode(PIN_LED, OUTPUT);
   digitalWrite(PIN_LED, LOW);
-
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   pinMode(PIN_LDR, INPUT);
-
   analogReadResolution(12);
 
 #if BUZZER_PASSIVE
@@ -217,19 +182,11 @@ void setup() {
 #else
   pinMode(PIN_BUZZER, OUTPUT);
 #endif
-
   buzzerWrite(false);
 
-  bool wifiConnected = connectWifi();
-
+  connectWifi();
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setCallback(onMessage);
-
-  if (wifiConnected) {
-    Serial.println("WiFi ready. MQTT will connect in loop.");
-  } else {
-    Serial.println("WiFi unavailable. Will retry later.");
-  }
 }
 
 void loop() {
